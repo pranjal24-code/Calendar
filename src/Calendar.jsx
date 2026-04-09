@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import './Calendar.css';
 
-// Holiday data mapping
 const HOLIDAYS = {
   "1-1": "New Year's Day",
   "1-19": "MLK Day",
@@ -10,14 +9,13 @@ const HOLIDAYS = {
 };
 
 const Calendar = () => {
-  // Persistence: Load notes from localStorage on startup 
+
   const [viewDate, setViewDate] = useState(new Date(2022, 0, 1)); 
   const [startDate, setStartDate] = useState(null);
   const [endDate, setEndDate] = useState(null);
   const [notes, setNotes] = useState(() => localStorage.getItem('calendarNotes') || "");
   const [isFlipped, setIsFlipped] = useState(false);
 
-  // Sync notes to localStorage whenever they change
   useEffect(() => {
     localStorage.setItem('calendarNotes', notes);
   }, [notes]);
@@ -26,13 +24,12 @@ const Calendar = () => {
   const currentYear = viewDate.getFullYear();
   const monthName = viewDate.toLocaleString('default', { month: 'long' }).toUpperCase();
 
-  // Dynamic Grid Calculations
   const firstDayOfMonth = new Date(currentYear, currentMonth, 1).getDay();
-  const startDayOffset = firstDayOfMonth === 0 ? 6 : firstDayOfMonth - 1; // Align to MON [cite: 10]
+  const startDayOffset = firstDayOfMonth === 0 ? 6 : firstDayOfMonth - 1;
   const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
 
   const handleFlipNavigation = (direction) => {
-    setIsFlipped(true); // Trigger "Real" Page Flip animation [cite: 37]
+    setIsFlipped(true);
     setTimeout(() => {
       setViewDate(new Date(currentYear, currentMonth + direction, 1));
       setIsFlipped(false);
@@ -41,7 +38,7 @@ const Calendar = () => {
 
   const handleDateClick = (day) => {
     const clickedDate = new Date(currentYear, currentMonth, day);
-    // Range Selection Logic [cite: 28, 29]
+
     if (!startDate || (startDate && endDate)) {
       setStartDate(clickedDate);
       setEndDate(null);
@@ -54,11 +51,11 @@ const Calendar = () => {
 
   return (
     <div className="wall-container">
-      {/* Wall Aesthetic Nail [cite: 26] */}
+
       <div className="calendar-nail"></div>
       
       <div className={`calendar-page ${isFlipped ? 'flipping' : ''}`}>
-        {/* Top Hero Section [cite: 7, 27] */}
+
         <div className="hero-section">
           <img 
             src={`https://picsum.photos/seed/${currentMonth}-${currentYear}/1000/500`} 
@@ -69,13 +66,12 @@ const Calendar = () => {
             <span className="year-text">{currentYear}</span>
             <h2 className="month-text">{monthName}</h2>
           </div>
-          {/* Creative Liberty: Toggle Flip Mode [cite: 36, 37] */}
+        
           <button className="flip-mode-btn" onClick={() => setIsFlipped(!isFlipped)}>
             {isFlipped ? "DROP PAGE" : "LIFT PAGE"}
           </button>
         </div>
 
-        {/* Premium Control Hinge */}
         <div className="calendar-controls">
           <button className="nav-ring" onClick={() => handleFlipNavigation(-1)}>
             <span className="arrow">❮</span>
@@ -93,7 +89,7 @@ const Calendar = () => {
         </div>
 
         <div className="calendar-inner">
-          {/* Integrated Notes Section [cite: 6, 30] */}
+
           <aside className="notes-sidebar">
             <h3 className="notes-label">Monthly Memos</h3>
             <div className="paper-lines">
@@ -105,7 +101,6 @@ const Calendar = () => {
             </div>
           </aside>
 
-          {/* Date Grid [cite: 4, 10] */}
           <main className="date-grid-area">
             <div className="weekday-row">
               {["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"].map(d => (
